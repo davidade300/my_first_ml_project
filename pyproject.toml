@@ -3,7 +3,7 @@ name = "ml-model"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "David Aderaldo",email = "iaderinho@icloud.com"}
+    { name = "David Aderaldo", email = "iaderinho@icloud.com" }
 ]
 readme = "README.md"
 requires-python = ">=3.14"
@@ -13,13 +13,23 @@ dependencies = [
     "numpy (>=2.5.5,<3.0.0)",
     "matplotlib (>=3.11.2,<4.0.0)",
     "scikit-learn (>=1.9.1,<2.0.0)",
-    "python-calamine (>=0.9.1,<0.10.0)",
-    "scipy (>=1.18.1,<2.0.0)"
+    "python-calamine (==0.10.0)",
+    "scipy (>=1.18.1,<2.0.0)",
 ]
 
 [tool.poetry]
-packages = [{include = "ml_model", from = "src"}]
+packages = [{ include = "ml_model", from = "src" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pyrefly (>=1.5.0,<2.0.0)",
+    "ruff (>=0.17.6,<0.18.0)"
+]
+
+[tool.ruff]
+line-length = 79
+format.quote-style = "single"
