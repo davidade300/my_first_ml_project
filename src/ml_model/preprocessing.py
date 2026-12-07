@@ -1,6 +1,4 @@
-import numpy as np
 import pandas as pd
-from pandas import Series
 
 
 def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
@@ -22,13 +20,18 @@ def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
         None.
     """
     df = df.copy()
+
+    if 'customerID' in df.columns:
+        df = df.drop(columns=['customerID'])
+
     if 'TotalCharges' in df.columns:
-        total_charges: Series = df['TotalCharges']
-        total_charges = total_charges.replace(
+        df['TotalCharges'] = df['TotalCharges'].replace(
             to_replace=r'^\s*$%', value=pd.NA, regex=True
         )
-        total_charges = pd.to_numeric(total_charges, errors='coerce')
-        total_charges.fillna(total_charges.median())
+        df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')
+        df['TotalCharges'] = df['TotalCharges'].fillna(
+            df['TotalCharges'].median()
+        )
 
-    # for col in df.select_dtypes(include=np.number).columns:
+        # for col in df.select_dtypes(include=np.number).columns:
     return df
