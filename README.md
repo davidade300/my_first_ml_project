@@ -1,8 +1,9 @@
-# Repo Goals
+# Objetivo do Repositório
 
-- This repo contains the code for my first post graduation/ specialization project for the Machine Learning Engineering
-  Specialization.
-- This is my first model training project, im using the dataset Give Me Some Credit from Kaggle. It will be served via
-  REST API, being deployed as a microservice. The API will be in a separated repo, i will put a link to it here in the
-  future.
-- https://www.kaggle.com/competitions/GiveMeSomeCredit/overview
+- Esse repositório contém o código para o meu primeiro projeto de Engenharia de Machine Learning.
+- O dataset utilizado é o de churn da Telco - https://www.kaggle.com/datasets/blastchar/telco-customer-churn/
+- O objetivo principal do repositório é criar um pipeline e servir um modelo qualquer (escolhi regressão logistica) via
+  API, tendo assim, um primeiro contato com as particularidades desse tipo de aplicação, saindo da minha zona de
+  conforto de integrar sistemas ou só criar pipelines de dados.
+- Diversas coisas serão deliberadamente deixadas de fora.
+    - ex.: logging e testes, caso mais alguma surja, adiciono aqui.
