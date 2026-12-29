@@ -1,11 +1,11 @@
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class PredictionRequest(BaseModel):
     gender: Literal['Male', 'Female'] = Field(
-        description='Gênero do cliente', alias='Gender'
+        description='Gênero do cliente', alias='gender'
     )
     senior_citizen: Literal[0, 1] = Field(
         description='Se o cliente é idoso(1) ou não(0)', alias='SeniorCitizen'
@@ -17,7 +17,7 @@ class PredictionRequest(BaseModel):
         description='Se o cliente tem dependentes', alias='Dependents'
     )
     tenure: int = Field(
-        description='Tempo de contrato do cliente em meses', alias='Tenure'
+        description='Tempo de contrato do cliente em meses', alias='tenure'
     )
     phone_service: Literal['Yes', 'No'] = Field(
         description='Se o cliente tem serviço de telefone',
@@ -79,10 +79,12 @@ class PredictionResponse(BaseModel):
     prediction: Literal['Yes', 'No'] = Field(description='Previsão do modelo')
     probability: float = Field(
         description='Probabilidade da previsão',
-        decimal_places=4,
-        # pyrefly: ignore[implicit-any-lambda]
-        default_factory=lambda x: round(x, 4),
     )
+
+    @field_validator('probability')
+    @classmethod
+    def round_proba(cls, value: float):
+        return round(value, 4)
 
 
 class BatchPredictionResponse(BaseModel):
